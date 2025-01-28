@@ -1,0 +1,14 @@
+package com.coding.accounts.model;
+
+import jakarta.persistence.Entity;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+@Entity
+@Getter@Setter@AllArgsConstructor@ToString
+public class Account {
+
+    
+}
