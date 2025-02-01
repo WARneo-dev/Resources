@@ -1,4 +1,0 @@
-package com.coding.accounts.exception;
-
-public class ResourceNitFoundException {
-}
