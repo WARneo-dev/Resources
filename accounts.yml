@@ -3,9 +3,9 @@ spring:
     name: accounts
 
   datasource:
-    url: jdbc:mysql://localhost:3306/{cipher484a40d06e391bf2d54eb6fbf1f2541aed81cbf5ab2cd4b13efa33b65351e069
-    username: {cipher}8fa54c7c062bae0393722368cd885c85cf490555a1002ac763370b7fb3af5727
-    password: {cipher}40b88477897bae1968cf660e750cfbffb05b0db5b6e0993aa0ec45851a798719
+    url: jdbc:mysql://localhost:3306/"{cipher484a40d06e391bf2d54eb6fbf1f2541aed81cbf5ab2cd4b13efa33b65351e069"
+    username: "{cipher}8fa54c7c062bae0393722368cd885c85cf490555a1002ac763370b7fb3af5727"
+    password: "{cipher}40b88477897bae1968cf660e750cfbffb05b0db5b6e0993aa0ec45851a798719"
 
   jpa:
     open-in-view: false
