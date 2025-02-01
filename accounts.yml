@@ -1,4 +1,4 @@
-database: "{cipher484a40d06e391bf2d54eb6fbf1f2541aed81cbf5ab2cd4b13efa33b65351e069"
+database: "{cipher}484a40d06e391bf2d54eb6fbf1f2541aed81cbf5ab2cd4b13efa33b65351e069"
 spring:
   application:
     name: accounts
