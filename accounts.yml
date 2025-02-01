@@ -4,7 +4,7 @@ spring:
     name: accounts
 
   datasource:
-    url: jdbc:mysql://localhost:3306/${database}
+    url: jdbc:mysql://localhost:3306/accountsdb
     username: "{cipher}8fa54c7c062bae0393722368cd885c85cf490555a1002ac763370b7fb3af5727"
     password: "{cipher}40b88477897bae1968cf660e750cfbffb05b0db5b6e0993aa0ec45851a798719"
 
