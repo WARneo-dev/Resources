@@ -1,9 +1,9 @@
 build:
   version: 1.0
 accounts:
-  message: "Accounts Microservice for Production APIs"
+  message: "Accounts Microservice for Pro Servers APIs"
   contactDetails:
-    name: "Vivek Singh Rawat- Production Lead"
+    name: "Vivek Singh Rawat- Pro Team Lead"
     email: "{cipher}8d63ebd8d50690f173a1c04835a5edcf3778565ba9863b9756c6723957a3a644a8c1f7cf87513e5fec3d4f9b73daedb8"
   onCallSupport:
     - 9958476438
