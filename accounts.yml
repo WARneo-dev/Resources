@@ -4,8 +4,8 @@ spring:
 
   datasource:
     url: jdbc:mysql://localhost:3306/accountsdb
-    username: root
-    password: root
+    username: {cipher}8fa54c7c062bae0393722368cd885c85cf490555a1002ac763370b7fb3af5727
+    password: {cipher}40b88477897bae1968cf660e750cfbffb05b0db5b6e0993aa0ec45851a798719
 
   jpa:
     open-in-view: false
@@ -22,7 +22,7 @@ accounts:
   message: "Accounts Microservice"
   contactDetails:
     name: "John Wick"
-    email: "JohnWick187@gmail.com"
+    email: "{cipher}83adbca5337057ea8f7370293e1f71bc8f3e5d0a7fa889e769b9dcf7a90753df39325fb2d0df4baedbe198884f01d9a6"
   onCallSupport:
     - 8745218639
     - 5748972645
