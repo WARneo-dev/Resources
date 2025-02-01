@@ -1,0 +1,10 @@
+build:
+  version: 2.0
+accounts:
+  message: "Accounts Microservice for QA APIs"
+  contactDetails:
+    name: "Himanshu - QA Lead"
+    email: "HimanshuRawat187@gmail.com"
+  onCallSupport:
+    - 9216708897
+    - 9876543210

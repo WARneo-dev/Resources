@@ -1,0 +1,10 @@
+build:
+  version: 1.0
+accounts:
+  message: "Accounts Microservice for Production APIs"
+  contactDetails:
+    name: "Vivek Singh Rawat- Production Lead"
+    email: "vivekrawat187@gmail.com"
+  onCallSupport:
+    - 9958476438
+    - 9876543210

@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: accounts
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/accountsdb
+    username: root
+    password: root
+
+  jpa:
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+server:
+    port: 9090
+
+build:
+  version: 3.0
+accounts:
+  message: "Accounts Microservice"
+  contactDetails:
+    name: "John Wick"
+    email: "JohnWick187@gmail.com"
+  onCallSupport:
+    - 8745218639
+    - 5748972645
