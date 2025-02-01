@@ -1,9 +1,9 @@
 build:
   version: 9.0
 accounts:
-  message: "Accounts Microservice for Testing APIs"
+  message: "Accounts Microservice for QA APIs"
   contactDetails:
-    name: "Himanshu - Testing Server Lead"
+    name: "Himanshu - Testing QA Lead"
     email: "{cipher}057a25ebf6125a42f4bcb2087afa0550523bef331c2dc99313db7e7377106ce8ed8d7e69da28b3062c0d509c9cc061ba"
   onCallSupport:
     - "{cipher}8ffdfe0003254dafbafa7f1e4386b724b22f4f48c4d7b4aa3e2da1da84d28e73"
