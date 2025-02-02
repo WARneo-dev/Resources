@@ -20,7 +20,7 @@ server:
 build:
   version: 3.0
 accounts:
-  message: "Accounts Microservice"
+  message: "Accounts default docker Microservice"
   contactDetails:
     name: "John Wick"
     email: "{cipher}83adbca5337057ea8f7370293e1f71bc8f3e5d0a7fa889e769b9dcf7a90753df39325fb2d0df4baedbe198884f01d9a6"
