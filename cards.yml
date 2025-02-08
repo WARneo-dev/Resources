@@ -3,16 +3,16 @@ spring:
   application:
     name: cards
 
-  datasource:
-    url: jdbc:mysql://localhost:3306/${database}
-    username: "{cipher}8fa54c7c062bae0393722368cd885c85cf490555a1002ac763370b7fb3af5727"
-    password: "{cipher}40b88477897bae1968cf660e750cfbffb05b0db5b6e0993aa0ec45851a798719"
-
-  jpa:
-    open-in-view: false
-    show-sql: true
-    hibernate:
-      ddl-auto: update
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/${database}
+#    username: "{cipher}8fa54c7c062bae0393722368cd885c85cf490555a1002ac763370b7fb3af5727"
+#    password: "{cipher}40b88477897bae1968cf660e750cfbffb05b0db5b6e0993aa0ec45851a798719"
+#
+#  jpa:
+#    open-in-view: false
+#    show-sql: true
+#    hibernate:
+#      ddl-auto: update
 
 server:
     port: 9094
