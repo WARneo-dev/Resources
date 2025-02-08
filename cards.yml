@@ -18,4 +18,4 @@ server:
     port: 9094
 
 build:
-  version: 3.0
+  version: 1.0

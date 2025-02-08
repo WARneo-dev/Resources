@@ -1,4 +1,4 @@
-database: "{cipher}484a40d06e391bf2d54eb6fbf1f2541aed81cbf5ab2cd4b13efa33b65351e069"
+database: "{cipher}075373a31ed2e439887a0dbcb989f0e0f717d245971117eba54db1cd177375b9"
 spring:
   application:
     name: loans
@@ -15,8 +15,8 @@ spring:
       ddl-auto: update
 
 server:
-    port: 9090
+    port: 9095
 
 build:
-  version: 3.0
+  version: 1.0
 
