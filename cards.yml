@@ -1,4 +1,4 @@
-database: "{cipher}484a40d06e391bf2d54eb6fbf1f2541aed81cbf5ab2cd4b13efa33b65351e069"
+database: "{cipher}37d01f8ac2cc94908181fd94a9c95f16883f04b0e1a5cd078669a500e160ba59"
 spring:
   application:
     name: cards
