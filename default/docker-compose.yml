@@ -1,5 +1,4 @@
 services:
-
   accountsdb:
     image: mysql
     container_name: accountsdb
@@ -58,6 +57,40 @@ services:
     environment:
       SPRING_APPLICATION_NAME: accounts
       SPRING_DATASOURCE_URL: jdbc:mysql://accountsdb:3306/accountsdb
+    extends:
+      file: common-config.yml
+      service: microservice-configserver-config
+
+  cards:
+    image: "vivek187/cards:v1"
+    container_name: cards-ms
+    ports:
+      - "9094:9094"
+    depends_on:
+      configserver:
+        condition: service_healthy
+      accountsdb:
+        condition: service_healthy
+    environment:
+      SPRING_APPLICATION_NAME: cards
+      SPRING_DATASOURCE_URL: jdbc:mysql://accountsdb:3306/cardsdb
+    extends:
+      file: common-config.yml
+      service: microservice-configserver-config
+
+  loans:
+    image: "vivek187/loans:v1"
+    container_name: loans-ms
+    ports:
+      - "9095:9095"
+    depends_on:
+      configserver:
+        condition: service_healthy
+      accountsdb:
+        condition: service_healthy
+    environment:
+      SPRING_APPLICATION_NAME: loans
+      SPRING_DATASOURCE_URL: jdbc:mysql://accountsdb:3306/loansdb
     extends:
       file: common-config.yml
       service: microservice-configserver-config
