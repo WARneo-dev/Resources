@@ -16,7 +16,7 @@ services:
       service: microservice-base-config
     environment:
       SPRING_PROFILES_ACTIVE: default
-      SPRING_CONFIG_IMPORT: configserver:http://configserver:8092/
+      SPRING_CONFIG_IMPORT: configserver:http://configserver:9092/
 
   microservice-eureka-config:
     extends:
