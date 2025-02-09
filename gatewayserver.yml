@@ -4,7 +4,7 @@ server:
 
 eureka:
   instance:
-    prefer-ip-address: true
+    preferipAddress: true
   client:
     fetchRegistry: true
     registerWithEureka: true
