@@ -1,6 +1,6 @@
 services:
   configserver:
-    image: "vivek187/configserver:v2"
+    image: "vivek187/configserver:v3"
     container_name: configserver-ms
     ports:
       - "9092:9092"
