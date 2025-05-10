@@ -5,7 +5,7 @@ services:
     ports:
       - "9092:9092"
     healthcheck:
-      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:9092/actuator/health/readiness"]
+      test: "curl --fail --silent localhost:9092/actuator/health/readiness | grep UP || exit 1"
       interval: 10s
       timeout: 5s
       retries: 10
