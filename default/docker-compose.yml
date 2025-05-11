@@ -84,9 +84,9 @@ services:
     image: prom/prometheus:latest
     container_name: prometheus-ms
     ports:
-      - "9097:9090"
+      - "9090:9090"
     volumes:
-      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml
     depends_on:
       - gateway
     healthcheck:
@@ -246,12 +246,12 @@ services:
     image: "vivek187/accounts:v6"
     container_name: accounts-ms
     ports:
-      - "9090:9090"
+      - "9097:9097"
     depends_on:
       - configserver
       - eurekaserver
     healthcheck:
-      test: "curl --fail --silent localhost:9090/actuator/health/readiness | grep UP || exit 1"
+      test: "curl --fail --silent localhost:9097/actuator/health/readiness | grep UP || exit 1"
       interval: 10s
       timeout: 5s
       retries: 10
