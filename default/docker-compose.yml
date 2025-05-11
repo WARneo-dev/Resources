@@ -209,7 +209,7 @@ services:
       service: network-deploy-service
 
   configserver:
-    image: "vivek187/configserver:v3"
+    image: "vivek187/configserver:v6"
     container_name: configserver-ms
     ports:
       - "9092:9092"
@@ -224,7 +224,7 @@ services:
       service: microservice-base-config
 
   eurekaserver:
-    image: "vivek187/eurekaserver:v5"
+    image: "vivek187/eurekaserver:v6"
     container_name: eurekaserver-ms
     ports:
       - "9093:9093"
@@ -243,7 +243,7 @@ services:
       SPRING_APPLICATION_NAME: "eurekaserver"
 
   accounts:
-    image: "vivek187/accounts:v5"
+    image: "vivek187/accounts:v6"
     container_name: accounts-ms
     ports:
       - "9090:9090"
@@ -263,7 +263,7 @@ services:
       service: microservice-eureka-config
 
   loans:
-    image: "vivek187/loans:v5"
+    image: "vivek187/loans:v6"
     container_name: loans-ms
     ports:
       - "9095:9095"
@@ -283,7 +283,7 @@ services:
       service: microservice-eureka-config
 
   cards:
-    image: "vivek187/cards:v5"
+    image: "vivek187/cards:v6"
     container_name: cards-ms
     ports:
       - "9094:9094"
@@ -303,7 +303,7 @@ services:
       service: microservice-eureka-config
 
   gatewayserver:
-    image: "vivek187/gatewayserver:v5"
+    image: "vivek187/gatewayserver:v6"
     container_name: gatewayserver-ms
     ports:
       - "9096:9096"
