@@ -4,12 +4,12 @@ deleteDatasource:
   - name: Loki
   - name: Prometheus
 
-datasource:
+datasources:
   - name: Prometheus
     type: prometheus
     uid: prometheus
     access: proxy
-    url: http://prometheus:9097
+    url: http://prometheus:9090
     orgId: 1
     basicAuth: false
     isDefault: false
@@ -20,7 +20,6 @@ datasource:
 
   - name: Loki
     type: loki
-    uid: loki
     access: proxy
     url: http://gateway:3100
     jsonData:

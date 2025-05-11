@@ -86,7 +86,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml
+      - ./observability/prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml
     depends_on:
       - gateway
     healthcheck:
@@ -114,7 +114,7 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - ./observability/grafana/datasource.yaml:/etc/grafana/provisioning/datasources/datasource.yaml
+      - ./observability/grafana/datasource.yaml:/etc/grafana/provisioning/datasources/ds.yaml
     healthcheck:
       test: [ "CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/api/health || exit 1" ]
       interval: 10s
