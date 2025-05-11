@@ -80,6 +80,24 @@ services:
       file: common-config.yml
       service: network-deploy-service
 
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus-ms
+    ports:
+      - "9097:9090"
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    depends_on:
+      - gateway
+    healthcheck:
+      test: [ "CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9097/ || exit 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    extends:
+      file: common-config.yml
+      service: network-deploy-service
+
   grafana:
     image: grafana/grafana:latest
     environment:
@@ -92,22 +110,11 @@ services:
       - sh
       - -euc
       - |
-        mkdir -p /etc/grafana/provisioning/datasources
-        cat <<EOF > /etc/grafana/provisioning/datasources/ds.yaml
-        apiVersion: 1
-        datasources:
-          - name: Loki
-            type: loki
-            access: proxy
-            url: http://gateway:3100
-            jsonData:
-              httpHeaderName1: "X-Scope-OrgID"
-            secureJsonData:
-              httpHeaderValue1: "tenant1"
-        EOF
         /run.sh
     ports:
       - "3000:3000"
+    volumes:
+      - ./observability/grafana/datasource.yaml:/etc/grafana/provisioning/datasources/datasource.yaml
     healthcheck:
       test: [ "CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/api/health || exit 1" ]
       interval: 10s
@@ -130,7 +137,6 @@ services:
     extends:
       file: common-config.yml
       service: network-deploy-service
-
 
   gateway:
     image: nginx:latest
@@ -218,7 +224,7 @@ services:
       service: microservice-base-config
 
   eurekaserver:
-    image: "vivek187/eurekaserver:v2"
+    image: "vivek187/eurekaserver:v5"
     container_name: eurekaserver-ms
     ports:
       - "9093:9093"
@@ -237,7 +243,7 @@ services:
       SPRING_APPLICATION_NAME: "eurekaserver"
 
   accounts:
-    image: "vivek187/accounts:v2"
+    image: "vivek187/accounts:v5"
     container_name: accounts-ms
     ports:
       - "9090:9090"
@@ -257,7 +263,7 @@ services:
       service: microservice-eureka-config
 
   loans:
-    image: "vivek187/loans:v2"
+    image: "vivek187/loans:v5"
     container_name: loans-ms
     ports:
       - "9095:9095"
@@ -276,71 +282,11 @@ services:
       file: common-config.yml
       service: microservice-eureka-config
 
-  loans1:
-    image: "vivek187/loans:v2"
-    container_name: loans-ms1
-    ports:
-      - "9075:9095"
-    depends_on:
-      - configserver
-      - eurekaserver
-    healthcheck:
-      test: "curl --fail --silent localhost:9095/actuator/health/readiness | grep UP || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-    environment:
-      SPRING_APPLICATION_NAME: "loans"
-    extends:
-      file: common-config.yml
-      service: microservice-eureka-config
-
   cards:
-    image: "vivek187/cards:v2"
+    image: "vivek187/cards:v5"
     container_name: cards-ms
     ports:
       - "9094:9094"
-    depends_on:
-      - configserver
-      - eurekaserver
-    healthcheck:
-      test: "curl --fail --silent localhost:9094/actuator/health/readiness | grep UP || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-    environment:
-      SPRING_APPLICATION_NAME: "cards"
-    extends:
-      file: common-config.yml
-      service: microservice-eureka-config
-
-  cards2:
-    image: "vivek187/cards:v2"
-    container_name: cards-ms2
-    ports:
-      - "9083:9094"
-    depends_on:
-      - configserver
-      - eurekaserver
-    healthcheck:
-      test: "curl --fail --silent localhost:9094/actuator/health/readiness | grep UP || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-    environment:
-      SPRING_APPLICATION_NAME: "cards"
-    extends:
-      file: common-config.yml
-      service: microservice-eureka-config
-
-  cards3:
-    image: "vivek187/cards:v2"
-    container_name: cards-ms3
-    ports:
-      - "9084:9094"
     depends_on:
       - configserver
       - eurekaserver
