@@ -24,9 +24,9 @@ services:
     image: grafana/loki:latest
     command: "-config.file=/etc/loki/config.yaml -target=write"
     ports:
-      - 3102:3100
-      - 7946
-      - 9095
+      - "3102:3100"
+      - "7946"
+      - "9095"
     volumes:
       - ./observability/loki/loki-config.yaml:/etc/loki/config.yaml
     healthcheck:
@@ -97,6 +97,21 @@ services:
     extends:
       file: common-config.yml
       service: network-deploy-service
+
+  tempo:
+    image: grafana/tempo
+    container_name: tempo
+    ports:
+      - "3110:3100"
+      - "4318:4318"
+    volumes:
+      - ./observability/tempo/tempo.yaml:/etc/tempo-config.yml
+    depends_on:
+      - gateway
+    extends:
+      file: common-config.yml
+      service: network-deploy-service
+
 
   grafana:
     image: grafana/grafana:latest
@@ -215,13 +230,15 @@ services:
       - "9092:9092"
     healthcheck:
       test: "curl --fail --silent localhost:9092/actuator/health/readiness | grep UP || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
+      interval: 20s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
     extends:
       file: common-config.yml
       service: microservice-base-config
+    environment:
+      OTEL_SERVICE_NAME: "configserver"
 
   eurekaserver:
     image: "vivek187/eurekaserver:v6"
@@ -232,15 +249,16 @@ services:
       - configserver
     healthcheck:
       test: "curl --fail --silent localhost:9093/actuator/health/readiness | grep UP || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
+      interval: 20s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
     extends:
       file: common-config.yml
       service: microservice-configserver-config
     environment:
       SPRING_APPLICATION_NAME: "eurekaserver"
+      OTEL_SERVICE_NAME: "eurekaserver"
 
   accounts:
     image: "vivek187/accounts:v6"
@@ -252,12 +270,13 @@ services:
       - eurekaserver
     healthcheck:
       test: "curl --fail --silent localhost:9097/actuator/health/readiness | grep UP || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
+      interval: 20s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
     environment:
       SPRING_APPLICATION_NAME: "accounts"
+      OTEL_SERVICE_NAME: "accounts"
     extends:
       file: common-config.yml
       service: microservice-eureka-config
@@ -272,12 +291,13 @@ services:
       - eurekaserver
     healthcheck:
       test: "curl --fail --silent localhost:9095/actuator/health/readiness | grep UP || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
+      interval: 20s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
     environment:
       SPRING_APPLICATION_NAME: "loans"
+      OTEL_SERVICE_NAME: "loans"
     extends:
       file: common-config.yml
       service: microservice-eureka-config
@@ -292,12 +312,14 @@ services:
       - eurekaserver
     healthcheck:
       test: "curl --fail --silent localhost:9094/actuator/health/readiness | grep UP || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
+      interval: 20s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
     environment:
       SPRING_APPLICATION_NAME: "cards"
+      OTEL_SERVICE_NAME: "cards"
+
     extends:
       file: common-config.yml
       service: microservice-eureka-config
@@ -313,6 +335,8 @@ services:
       - cards
     environment:
       SPRING_APPLICATION_NAME: "gatewayserver"
+      OTEL_SERVICE_NAME: "gatewayserver"
+
     extends:
       file: common-config.yml
       service: microservice-eureka-config
