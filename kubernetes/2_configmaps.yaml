@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: codingbanking-configmap
+data:
+  SPRING_PROFILES_ACTIVE: "default"
+  SPRING_CONFIG_IMPORT: "configserver:http://configserver:9092/"
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://eurekaserver:9093/eureka/"
+  CONFIGSERVER_APPLICATION_NAME: "configserver"
+  EUREKA_APPLICATION_NAME: "eurekaserver"
+  LOANS_APPLICATION_NAME: "loans"
+  ACCOUNTS_APPLICATION_NAME: "accounts"
+  GATEWAY_APPLICATION_NAME: "gatewayserver"
+  CARDS_APPLICATION_NAME: "cards"
