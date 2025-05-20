@@ -27,7 +27,7 @@ kind: Service
 metadata:
   name: configserver
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: configserver
   ports:
